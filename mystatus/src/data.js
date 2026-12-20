@@ -1,18 +1,20 @@
+import photo from "./assets/anushka-mishra.jpeg";
+
 export const profile = {
-  name: "Anushka",
+  name: "Anushka Mishra",
   full: "Anushka Mishra",
-  photo: "/profile.jpg",
+  photo,
   github: "https://github.com/anushkamishra0619-collab",
   vercel: "https://vercel.com/bdcoe",
   linkedin: "https://www.linkedin.com/in/anushka-mishra-0ba91227a",
 };
 
-export const typingWords = ["React apps.", "responsive UIs.", "civic-tech tools.", "AI chatbots."];
+export const typingWords = ["websites.", "web applications.", "responsive interfaces.", "digital experiences."];
 
 // Replace each repo with the exact repository URL from your GitHub
 export const workshops = [
   {
-    id: "web", door: "#1d4ed8", title: "Web development",
+    id: "web", door: "#f26b21", title: "Web development",
     blurb: "Responsive React interfaces built from scratch.",
     projects: [
       { name: "Seat Booking Reservation System", desc: "Live seat map and booking flow.", tech: ["React", "CSS3"], repo: profile.github },
@@ -21,14 +23,14 @@ export const workshops = [
     ],
   },
   {
-    id: "ai", door: "#1e2a78", title: "AI & chatbots",
+    id: "ai", door: "#d85d20", title: "AI & chatbots",
     blurb: "Conversational interfaces that feel natural.",
     projects: [
       { name: "AI Chatbot", desc: "A chatbot with a clean chat interface.", tech: ["React", "JavaScript"], repo: profile.github },
     ],
   },
   {
-    id: "civic", door: "#7fb89a", title: "Civic tech",
+    id: "civic", door: "#b94c1c", title: "Civic tech",
     blurb: "Tools built for real problems, from hackathons to the community.",
     projects: [
       { name: "CivicSync", desc: "Report and track local civic issues.", tech: ["React", "CSS3"], repo: profile.github },

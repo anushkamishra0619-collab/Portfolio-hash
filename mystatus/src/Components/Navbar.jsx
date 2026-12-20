@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 const links = [
-  ["Home", "home"], ["Workshops", "workshops"], ["My story", "story"], ["Contact", "contact"],
+  ["Home", "home"], ["Projects", "projects"], ["My story", "story"], ["Contact", "contact"],
 ];
 
 export default function Navbar({ dark, toggle }) {
