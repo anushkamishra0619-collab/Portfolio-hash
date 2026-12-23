@@ -7,10 +7,18 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body {
+  position: relative; isolation: isolate;
   background: var(--bg); color: var(--ink);
   font-family: "Bricolage Grotesque", system-ui, sans-serif;
   transition: background 0.5s, color 0.5s;
 }
+body::before, body::after {
+  content: ""; position: fixed; z-index: -1; width: clamp(280px, 38vw, 580px);
+  aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 32%, transparent) 0%, color-mix(in srgb, var(--accent) 16%, transparent) 48%, transparent 72%);
+}
+body::before { top: -210px; left: -210px; }
+body::after { right: -230px; bottom: -240px; }
 a { color: inherit; }
 .muted { color: var(--muted); }
 
@@ -37,7 +45,7 @@ a { color: inherit; }
 .hero {
   min-height: 100vh; min-height: 100svh; padding: clamp(72px, 12vh, 110px) 8vw clamp(32px, 6vh, 60px);
   display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap;
-  background: radial-gradient(ellipse at 76% 48%, #292929 0, transparent 36%), var(--bg);
+  background: radial-gradient(ellipse at 76% 48%, #292929 0, transparent 36%);
 }
 .hero-text { flex: 1 1 420px; min-width: 0; }
 .kicker { font-size: 0.95rem; color: var(--accent); margin-bottom: 14px; }
@@ -50,8 +58,8 @@ a { color: inherit; }
 .socials a:hover { color: var(--accent); }
 .avatar { position: relative; isolation: isolate; width: min(460px, 38vw, 55vh); flex: 0 1 min(460px, 38vw, 55vh); aspect-ratio: 4 / 5; border-radius: 50%; }
 .avatar::before { content: ""; position: absolute; z-index: -1; top: 50%; left: 50%; width: 100%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, #292929 0, #222 68%, #191919 100%); }
-.avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center 16%; border-radius: 50%; transition: filter 0.4s; }
-:root[data-theme="dark"] .avatar img { filter: grayscale(1) contrast(1.08); }
+.avatar canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; border-radius: 50%; transition: filter 0.4s; }
+:root[data-theme="dark"] .avatar canvas { filter: grayscale(1) contrast(1.08); }
 
 /* Sections */
 .section { padding: 120px 8vw; min-height: 80vh; }
@@ -111,4 +119,47 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
   .reveal, .door { opacity: 1; transform: none; filter: none; }
+}
+
+/* Animated landing page */
+.landing-page { position: relative; width: 100%; min-height: 100vh; min-height: 100svh; overflow: hidden; background: #000; }
+.gallery-tunnel, .gallery-tunnel-fallback { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+.gallery-tunnel-fallback { background: #000; }
+.gallery-tunnel canvas { display: block; width: 100%; height: 100%; }
+.landing-data {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(18px, 5vw, 48px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 500ms ease, visibility 500ms ease;
+  pointer-events: none;
+}
+.landing-data.is-visible { opacity: 1; visibility: visible; }
+.landing-data-frame {
+  width: min(860px, 92vw);
+  padding: clamp(28px, 6vw, 64px) clamp(18px, 5vw, 56px);
+  border: 1px solid rgba(253, 255, 0, 0.78);
+  background: rgba(0, 0, 0, 0.7);
+  box-shadow: 0 0 32px rgba(253, 255, 0, 0.14), inset 0 0 28px rgba(253, 255, 0, 0.06);
+  color: #fff;
+  text-align: center;
+  backdrop-filter: blur(3px);
+}
+.landing-data-kicker { color: #fdff00; font-size: 0.95rem; letter-spacing: 0.28em; }
+.landing-data-frame h1 {
+  margin: 12px 0 18px;
+  font-size: clamp(1.8rem, 8vw, 6rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+  text-shadow: 0 0 24px #000;
+}
+.landing-data-role { font-size: clamp(1rem, 3vw, 1.6rem); text-shadow: 0 0 16px #000; }
+@media (prefers-reduced-motion: reduce) {
+  .landing-data { transition: none; }
 }
