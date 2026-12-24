@@ -1,0 +1,51 @@
+.radar-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.radar-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.radar-start-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  width: 100vw;
+  height: 100vh;
+  height: 100svh;
+  background: #000;
+  opacity: 1;
+  transition: opacity 500ms ease;
+}
+
+.radar-start-screen.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.radar-start-screen-progress {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  color: #fdff00;
+  font-size: clamp(1.5rem, 4vw, 2.4rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 12px rgba(253, 255, 0, 0.7);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radar-start-screen {
+    transition: none;
+  }
+}

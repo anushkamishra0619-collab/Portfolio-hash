@@ -18,7 +18,7 @@
   align-items: center;
   gap: 2px;
   margin: 0;
-  font-family: "Segoe Script", "Brush Script MT", "URW Chancery L", cursive;
+  font-family: "Apple Chancery", "Segoe Script", "Brush Script MT", cursive;
   font-size: clamp(4.5rem, 13vw, 10rem);
   font-style: italic;
   font-weight: 500;

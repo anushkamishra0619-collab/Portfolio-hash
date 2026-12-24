@@ -63,7 +63,7 @@ export default function Hero() {
   return (
     <section id="home" className="hero">
       <div className="hero-text">
-        <p className="kicker">Web Developer · CSE student</p>
+        <p className="kicker">Web Developer</p>
         <h1>Hi, I'm {profile.name}.</h1>
         <h1 className="muted">
           I build <span className="typed-phrase">{typed}</span>

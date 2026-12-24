@@ -9,7 +9,7 @@ html { scroll-behavior: smooth; }
 body {
   position: relative; isolation: isolate;
   background: var(--bg); color: var(--ink);
-  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-family: "Apple Chancery", "Segoe Script", "Brush Script MT", cursive;
   transition: background 0.5s, color 0.5s;
 }
 body::before, body::after {
@@ -154,12 +154,75 @@ a { color: inherit; }
 .landing-data-frame h1 {
   margin: 12px 0 18px;
   font-size: clamp(1.8rem, 8vw, 6rem);
+  font-family: "Apple Chancery", "Segoe Script", "Brush Script MT", cursive;
+  font-style: italic;
+  font-weight: 500;
   line-height: 1.05;
   letter-spacing: -0.04em;
+  text-transform: uppercase;
   overflow-wrap: anywhere;
   text-shadow: 0 0 24px #000;
 }
 .landing-data-role { font-size: clamp(1rem, 3vw, 1.6rem); text-shadow: 0 0 16px #000; }
+.landing-explore {
+  position: absolute;
+  bottom: clamp(20px, 4vh, 40px);
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #fdff00;
+  text-decoration: none;
+  transform: translateX(-50%);
+  pointer-events: auto;
+  transition: color 180ms ease, bottom 180ms ease;
+}
+.landing-explore:hover { bottom: clamp(24px, 4.5vh, 44px); color: #fff; }
+.landing-explore:focus-visible { outline: 1px solid currentColor; outline-offset: 7px; }
+.landing-explore-mouse {
+  position: relative;
+  width: 19px;
+  height: 33px;
+  border: 1px solid currentColor;
+  border-radius: 12px;
+}
+.landing-explore-mouse::after {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 3px;
+  height: 6px;
+  border-radius: 3px;
+  background: currentColor;
+  content: "";
+  transform: translateX(-50%);
+  animation: exploreScroll 1.2s ease-in-out infinite;
+}
+.landing-explore-label {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+@keyframes exploreScroll {
+  0% { opacity: 1; transform: translate(-50%, 0); }
+  70%, 100% { opacity: 0; transform: translate(-50%, 7px); }
+}
+.portfolio-sections {
+  --bg: #111;
+  --ink: #f5f5f5;
+  --muted: #a2a2a2;
+  --card: #1b1b1b;
+  --line: #f5f5f522;
+  --accent: #fdff00;
+  background: var(--bg);
+  color: var(--ink);
+}
 @media (prefers-reduced-motion: reduce) {
   .landing-data { transition: none; }
+  .landing-explore { transition: none; }
+  .landing-explore-mouse::after { animation: none; }
+  html { scroll-behavior: auto; }
 }
