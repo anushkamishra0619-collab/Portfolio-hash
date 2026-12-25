@@ -5,9 +5,11 @@ import useTyping from "./useTyping";
 import Workshops from "./Components/Workshops";
 import Timeline from "./Components/Timeline";
 import Contact from "./Components/Contact";
+import Navbar from "./Components/Navbar";
 
 const GalleryTunnel = lazy(() => import("./Components/GalleryTunnel"));
 const Radar = lazy(() => import("./Components/Radar"));
+const skills = ["HTML", "CSS3", "JavaScript", "React"];
 
 export default function App() {
   const [showData, setShowData] = useState(false);
@@ -30,6 +32,7 @@ export default function App() {
 
   return (
     <>
+      <Navbar />
       {showRadar && (
         <div
           className={`radar-start-screen${radarLeaving ? " is-leaving" : ""}`}
@@ -49,7 +52,7 @@ export default function App() {
           </div>
         </div>
       )}
-      <main className="landing-page" aria-hidden={showRadar}>
+      <main id="home" className="landing-page" aria-hidden={showRadar}>
         <Suspense fallback={<div className="gallery-tunnel-fallback" />}>
           <GalleryTunnel />
         </Suspense>
@@ -72,6 +75,12 @@ export default function App() {
         </section>
       </main>
       <div className="portfolio-sections" aria-hidden={showRadar}>
+        <section id="skills" className="section skills-section">
+          <h2 className="big">Skills</h2>
+          <ul className="skills-list">
+            {skills.map((skill) => <li key={skill}>{skill}</li>)}
+          </ul>
+        </section>
         <Workshops />
         <Timeline />
         <Contact />
