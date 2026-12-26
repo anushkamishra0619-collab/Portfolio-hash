@@ -100,14 +100,17 @@ a { color: inherit; }
 .timeline p { color: var(--muted); margin-top: 6px; line-height: 1.5; }
 
 /* Projects */
-.projects-section { position: relative; isolation: isolate; overflow: hidden; scroll-margin-top: 96px; }
+.projects-section {
+  position: relative; isolation: isolate; overflow: hidden; scroll-margin-top: 96px;
+  min-height: 100svh; padding-block: clamp(88px, 11vh, 112px) clamp(64px, 8vh, 88px);
+}
 .projects-snowfall { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .snowfall-canvas { display: block; width: 100%; height: 100%; }
 .projects-content { position: relative; z-index: 1; }
-.project-carousel { width: 100%; max-width: 100%; margin-top: 32px; outline: none; }
+.project-carousel { width: 100%; max-width: 100%; margin-top: clamp(16px, 2vh, 24px); outline: none; }
 .project-carousel:focus-visible { outline: 1px solid var(--accent); outline-offset: 6px; }
 .project-carousel-stage {
-  position: relative; width: 100%; max-width: 100%; height: clamp(360px, 52vw, 560px);
+  position: relative; width: 100%; max-width: 100%; height: clamp(300px, 44vh, 420px);
   overflow: hidden; perspective: 1500px; transform-style: preserve-3d;
 }
 .project-slide {
@@ -155,12 +158,49 @@ a { color: inherit; }
 .projects-explore { bottom: 24px; }
 
 /* Skills */
-.skills-list { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; list-style: none; }
-.skills-list li {
-  padding: 11px 18px; border: 1px solid var(--accent); border-radius: 2px;
-  color: var(--accent); font: 700 0.8rem/1 Arial, Helvetica, sans-serif;
-  letter-spacing: 0.12em; text-transform: uppercase;
+.skills-section {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 100vh; min-height: 100svh;
 }
+.skills-background { position: absolute; z-index: 0; inset: 0; opacity: 0.62; pointer-events: none; }
+.skills-background-canvas { display: block; width: 100%; height: 100%; }
+.skills-content { position: relative; z-index: 1; }
+.skills-carousel {
+  --skills-gap: clamp(14px, 1.8vw, 24px);
+  position: relative; height: clamp(220px, 31vh, 300px); margin-top: 28px;
+  overflow: hidden; perspective: 1200px; outline: none;
+}
+.skills-carousel:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
+.skills-carousel.is-ready { touch-action: none; }
+.skills-carousel-list { position: relative; width: 100%; height: 100%; list-style: none; }
+.skills-carousel-item {
+  position: absolute; top: 50%; left: 50%;
+  width: clamp(136px, 15vw, 184px);
+  transform: translate3d(var(--x, 0px), -50%, 0);
+  transform-style: preserve-3d;
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1) var(--deal-delay, 0ms);
+  will-change: transform;
+}
+.skills-carousel.is-dealt .skills-carousel-item { transform: translate3d(var(--x, 0px), -50%, 0); }
+.skills-carousel.is-ready .skills-carousel-item { transition: none; }
+.skills-carousel-card {
+  display: grid; place-items: center;
+  width: 100%; height: clamp(112px, 16vh, 150px); padding: 16px;
+  border: 1px solid rgba(253, 255, 0, 0.65); border-radius: 3px;
+  background: radial-gradient(ellipse at 75% 20%, rgba(253, 255, 0, 0.12), transparent 60%), rgba(10, 12, 12, 0.94);
+  box-shadow: 0 0 28px rgba(253, 255, 0, 0.1);
+  color: var(--accent); text-align: center;
+  font: 700 clamp(0.8rem, 1.2vw, 1rem)/1.2 Arial, Helvetica, sans-serif;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  transform: translate3d(var(--stack-x), var(--stack-y), 0) rotate(var(--stack-rotation)) rotateY(var(--flip, 0deg));
+  transform-style: preserve-3d; backface-visibility: hidden;
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1) var(--deal-delay, 0ms);
+  will-change: transform;
+}
+.skills-carousel.is-dealt .skills-carousel-card {
+  transform: translate3d(0, 0, 0) rotate(0deg) rotateY(var(--flip, 0deg));
+}
+.skills-carousel.is-ready .skills-carousel-card { transition: transform 180ms ease-out; }
 
 /* Contact */
 .contact-links { display: flex; gap: 26px; margin-top: 40px; flex-wrap: wrap; font-size: 1.1rem; font-weight: 700; }
@@ -174,7 +214,10 @@ a { color: inherit; }
   .navbar { top: 0; padding: 12px; }
   .navbar ul { gap: clamp(10px, 4vw, 18px); }
   .navbar a { font-size: 0.62rem; letter-spacing: 0.1em; }
-  .project-carousel-stage { height: 360px; }
+  .skills-carousel { height: 250px; margin-top: 22px; }
+  .skills-carousel-item { width: clamp(128px, 38vw, 164px); }
+  .skills-carousel-card { height: 126px; }
+  .project-carousel-stage { height: clamp(280px, 42vh, 340px); }
   .project-slide { width: 84vw; min-height: 270px; }
   .project-slide h3 { font-size: clamp(1.7rem, 8vw, 2.4rem); }
   .project-carousel-controls { gap: 16px; }

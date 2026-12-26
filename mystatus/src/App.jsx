@@ -6,10 +6,12 @@ import Workshops from "./Components/Workshops";
 import Timeline from "./Components/Timeline";
 import Contact from "./Components/Contact";
 import Navbar from "./Components/Navbar";
+import SkillsCarousel from "./Components/SkillsCarousel";
+import SkillsBackground from "./Components/SkillsBackground";
 
 const GalleryTunnel = lazy(() => import("./Components/GalleryTunnel"));
 const Radar = lazy(() => import("./Components/Radar"));
-const skills = ["HTML", "CSS3", "JavaScript", "React"];
+const skills = ["HTML", "CSS3", "JavaScript", "React 19", "Node.js", "Express", "MongoDB"];
 
 export default function App() {
   const [showData, setShowData] = useState(false);
@@ -76,10 +78,13 @@ export default function App() {
       </main>
       <div className="portfolio-sections" aria-hidden={showRadar}>
         <section id="skills" className="section skills-section">
-          <h2 className="big">Skills</h2>
-          <ul className="skills-list">
-            {skills.map((skill) => <li key={skill}>{skill}</li>)}
-          </ul>
+          <div className="skills-background" aria-hidden="true">
+            <SkillsBackground />
+          </div>
+          <div className="skills-content">
+            <h2 className="big">My Skills</h2>
+            <SkillsCarousel skills={skills} />
+          </div>
         </section>
         <Workshops />
         <Timeline />
