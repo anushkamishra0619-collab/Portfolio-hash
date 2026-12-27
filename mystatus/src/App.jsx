@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import "./App.css";
 import { profile, typingWords } from "./data";
 import useTyping from "./useTyping";
+import About from "./Components/About";
 import Workshops from "./Components/Workshops";
 import Timeline from "./Components/Timeline";
 import Contact from "./Components/Contact";
@@ -21,6 +22,8 @@ export default function App() {
   const [radarLeaving, setRadarLeaving] = useState(false);
   const [sweepProgress, setSweepProgress] = useState(null);
   const typed = useTyping(typingWords, 80, 3000);
+  const [firstName, ...lastNameParts] = profile.name.split(" ");
+  const lastName = lastNameParts.join(" ");
 
   const finishSweep = () => {
     setRadarLeaving(true);
@@ -64,7 +67,10 @@ export default function App() {
         >
           <div className="landing-data-frame">
             <p className="landing-data-kicker">Hi, I'm</p>
-            <h1>{profile.name}</h1>
+            <h1>
+              <span className="landing-name-first">{firstName}</span>
+              <span className="landing-name-last">{lastName}</span>
+            </h1>
             <p className="landing-data-role">
               I build <span className="typed-phrase">{typed}</span>
               <span className="caret" />
@@ -77,6 +83,7 @@ export default function App() {
         </section>
       </main>
       <div className="portfolio-sections" aria-hidden={showRadar}>
+        <About />
         <section id="skills" className="section skills-section">
           <div className="skills-background" aria-hidden="true">
             <SkillsBackground />
