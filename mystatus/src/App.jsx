@@ -89,7 +89,10 @@ export default function App() {
             <SkillsBackground />
           </div>
           <div className="skills-content">
-            <h2 className="big">My Skills</h2>
+            <h2 className="big">
+              <span className="section-heading-my">My</span>{" "}
+              <span className="section-heading-accent">Skills</span>
+            </h2>
             <SkillsCarousel skills={skills} />
           </div>
         </section>

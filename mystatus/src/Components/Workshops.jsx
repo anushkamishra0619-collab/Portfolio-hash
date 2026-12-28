@@ -28,7 +28,7 @@ export default function Workshops() {
       </div>
       <div className="projects-content">
         <div className={`projects-heading reveal ${shown ? "in" : ""}`}>
-          <h2 className="big"><span className="projects-heading-my">My</span> <span className="projects-heading-projects">Projects</span></h2>
+          <h2 className="big"><span className="section-heading-my">My</span> <span className="section-heading-accent">Projects</span></h2>
           <p className="projects-heading-description">
             Every project is an opportunity to learn, to figure out problems and challenges, to invent and reinvent.
           </p>
